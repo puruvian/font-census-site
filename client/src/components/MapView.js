@@ -38,7 +38,6 @@ export default function MapView({ feature, subFeature, view }) {
     const map = useRef(null);
     const [mapData, setMapData] = useState(null);
     const [geoJsonData, setGeoJsonData] = useState(null);
-    const [isLoading, setIsLoading] = useState(false);
     const popup = useRef(null);
 
     // Initialize popup
@@ -69,7 +68,6 @@ export default function MapView({ feature, subFeature, view }) {
                 subFeature || getDefaultSubFeature(feature);
             if (!feature || !currentSubFeature) return;
 
-            setIsLoading(true);
             try {
                 const url = `${API_URL}/api/map-data?feature=${feature}&subFeature=${currentSubFeature}`;
                 const response = await fetch(url);
@@ -81,8 +79,6 @@ export default function MapView({ feature, subFeature, view }) {
             } catch (error) {
                 console.error("Error fetching map data:", error);
                 setMapData(null);
-            } finally {
-                setIsLoading(false);
             }
         };
 

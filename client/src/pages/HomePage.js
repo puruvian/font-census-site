@@ -7,14 +7,12 @@ import {
     VStack,
     HStack,
     SimpleGrid,
-    Icon,
 } from "@chakra-ui/react";
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
 const MotionBox = motion(Box);
-const MotionFlex = motion(Flex);
 
 const API_URL = process.env.REACT_APP_API_URL;
 
@@ -81,7 +79,7 @@ function FeatureCard({ icon, title, description, delay = 0 }) {
                 transform: "translateY(-4px)",
                 boxShadow: "0 12px 36px rgba(0, 12, 92, 0.12)",
             }}
-            transition="all 0.3s ease"
+            style={{ transition: "all 0.3s ease" }}
         >
             <Box
                 w="48px"
