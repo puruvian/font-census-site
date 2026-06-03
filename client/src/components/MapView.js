@@ -9,9 +9,8 @@ import {
     MESSAGE_FUNCTIONS,
 } from "../constants";
 
-// Replace with your Mapbox access token
-mapboxgl.accessToken =
-    "MAPBOX_TOKEN_REMOVED";
+// Mapbox token loaded from environment variable
+mapboxgl.accessToken = process.env.REACT_APP_MAPBOX_TOKEN;
 
 const API_URL = process.env.REACT_APP_API_URL;
 
